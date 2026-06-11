@@ -12,7 +12,7 @@
     >
       <div class="flex items-center gap-2 px-4 py-4">
         <n-icon size="24" color="#6366f1">
-          <Activity />
+          <IconActivity />
         </n-icon>
         <span v-if="!collapsed" class="text-base font-semibold whitespace-nowrap">
           Nexora Gateway
@@ -36,7 +36,7 @@
           <n-dropdown :options="userOptions" @select="handleUserAction">
             <n-button text>
               <span class="text-sm">{{ auth.user?.username || 'User' }}</span>
-              <n-icon size="18" class="ml-1"><ChevronDown /></n-icon>
+              <n-icon size="18" class="ml-1"><IconChevronDown /></n-icon>
             </n-button>
           </n-dropdown>
         </div>
@@ -55,8 +55,9 @@ import { useRouter, useRoute } from 'vue-router'
 import { NIcon } from 'naive-ui'
 import { useAuthStore } from '../stores/auth'
 import {
-  LayoutDashboard, Server, Plug, Route, Key, Building,
-  MessageCircle, Code, Activity, ChevronDown, LogOut, FlaskConical,
+  IconLayoutDashboard, IconServer, IconPlugConnected, IconRoute,
+  IconKey, IconBuilding, IconMessageCircle, IconCode, IconActivity,
+  IconChevronDown, IconLogout, IconFlask,
 } from '@tabler/icons-vue'
 
 const router = useRouter()
@@ -71,27 +72,27 @@ function renderIcon(icon: any) {
 }
 
 const menuOptions = computed(() => [
-  { label: 'Overview', key: '/dashboard', icon: renderIcon(LayoutDashboard) },
-  { label: 'Chat', key: '/chat', icon: renderIcon(MessageCircle) },
-  { label: 'Playground', key: '/playground', icon: renderIcon(Code) },
-  { label: 'Endpoint Test', key: '/endpoint-test', icon: renderIcon(FlaskConical) },
-  { label: 'API Keys', key: '/api-keys', icon: renderIcon(Key) },
+  { label: 'Overview', key: '/dashboard', icon: renderIcon(IconLayoutDashboard) },
+  { label: 'Chat', key: '/chat', icon: renderIcon(IconMessageCircle) },
+  { label: 'Playground', key: '/playground', icon: renderIcon(IconCode) },
+  { label: 'Endpoint Test', key: '/endpoint-test', icon: renderIcon(IconFlask) },
+  { label: 'API Keys', key: '/api-keys', icon: renderIcon(IconKey) },
   ...(auth.user?.roles?.some((r: string) => r.includes('PLATFORM') || r.includes('TENANT'))
     ? [
-        { label: 'Providers', key: '/providers', icon: renderIcon(Server) },
-        { label: 'Endpoints', key: '/endpoints', icon: renderIcon(Plug) },
-        { label: 'Model Routes', key: '/routes', icon: renderIcon(Route) },
+        { label: 'Providers', key: '/providers', icon: renderIcon(IconServer) },
+        { label: 'Endpoints', key: '/endpoints', icon: renderIcon(IconPlugConnected) },
+        { label: 'Model Routes', key: '/routes', icon: renderIcon(IconRoute) },
       ]
     : []),
   ...(auth.user?.roles?.some((r: string) => r.includes('PLATFORM_SUPER'))
     ? [
-        { label: 'Tenants', key: '/tenants', icon: renderIcon(Building) },
+        { label: 'Tenants', key: '/tenants', icon: renderIcon(IconBuilding) },
       ]
     : []),
 ])
 
 const userOptions = [
-  { label: 'Logout', key: 'logout', icon: renderIcon(LogOut) },
+  { label: 'Logout', key: 'logout', icon: renderIcon(IconLogout) },
 ]
 
 function navigate(key: string) {

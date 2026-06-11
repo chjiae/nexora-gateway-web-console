@@ -28,8 +28,12 @@
           <n-form-item label="Priority">
             <n-input-number v-model:value="form.priority" :min="1" :max="1000" />
           </n-form-item>
-          <n-switch-item label="Support Stream" v-model:value="form.supportStream" />
-          <n-switch-item label="Support Tools" v-model:value="form.supportTools" />
+          <n-form-item label="Support Stream">
+            <n-switch v-model:value="form.supportStream" />
+          </n-form-item>
+          <n-form-item label="Support Tools">
+            <n-switch v-model:value="form.supportTools" />
+          </n-form-item>
         </n-form>
         <template #footer>
           <n-button type="primary" @click="save">Save</n-button>

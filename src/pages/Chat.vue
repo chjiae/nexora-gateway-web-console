@@ -2,7 +2,8 @@
   <div class="flex flex-col h-[calc(100vh-120px)]">
     <div class="flex items-center gap-4 mb-4">
       <n-select v-model:value="selectedModel" :options="modelOptions" style="width: 200px" placeholder="Select model" />
-      <n-switch-item label="Stream" v-model:value="stream" />
+      <n-switch v-model:value="stream" />
+        <span class="text-xs text-gray-400 ml-1">Stream</span>
       <n-button size="small" @click="newChat">New Chat</n-button>
     </div>
 
@@ -54,7 +55,7 @@
 <script setup lang="ts">
 import { ref, nextTick } from 'vue'
 import { useMessage } from 'naive-ui'
-import { MessageCircle, Send } from '@tabler/icons-vue'
+import { IconMessageCircle, IconSend } from '@tabler/icons-vue'
 import { api } from '../api/client'
 
 const message = useMessage()

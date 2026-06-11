@@ -5,7 +5,8 @@
       <div class="flex items-center gap-3 mb-2">
         <n-select v-model:value="protocol" :options="protocolOpts" style="width: 120px" />
         <n-select v-model:value="model" :options="modelOpts" style="width: 180px" />
-        <n-switch-item label="Stream" v-model:value="stream" />
+        <n-switch v-model:value="stream" />
+        <span class="text-xs text-gray-400 ml-1">Stream</span>
       </div>
 
       <n-tabs type="segment">
